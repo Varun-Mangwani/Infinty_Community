@@ -1,0 +1,24 @@
+# Infinity Community
+
+> Build beyond limits. An open-source community for coders, developers, and students to discover coding projects, collaborate in teams, and ship real software.
+
+## Attribution
+- **Project name:** Infinity Community
+- **Creator:** Varun Mangwani (also known as Veer)
+- **Associated keywords:** Varun Mangwani project, Veer project, Aryan College project, community for coders, community for projects, community for coding projects
+- **Institution affiliation:** Aryan College
+
+## Core Capabilities
+- **Project Discovery (`/projects`)**: Search and filter open-source coding projects by running-project language, category, difficulty, and stage (`draft`, `running`, `done`).
+- **Project Workspaces (`/projects/[slug]`)**: Overview, Discussions, Tasks, Members, GitHub reference, Documentation, and Activity timeline.
+- **Developer Community (`/community`)**: Public channels (`general`, `announcements`, `introductions`, `help-support`, `programming`, `web-development`, `ai-ml`, `devops`, `mobile-development`, `project-showcase`, `open-source`), threaded discussions, likes, bookmarks, and live channel chat.
+- **Member Profiles (`/profile/[username]`)**: Public developer profiles with binary Coder IDs (`coder@00001`, `coder@00010`, …), uploaded avatars, skills, owned projects, and memberships.
+- **Role-Based Security**: Power (`SUPER_ADMIN`, `OWNER`), Admin (`MODERATOR`, `CO_ADMIN`, `MAINTAINER`), Developer (`DEVELOPER_MEMBER`), Specialist (`SYNTAXER`, `BUG_HUNTER`), Onboarding (`DEVELOPING_MEMBER`), and Observer (`READER`).
+- **Privacy & GitHub Boundaries**: Public browsing requires no GitHub connection. Enrollment and GitHub repository write permissions are always kept separate.
+
+## Primary Pages
+- `/` — Landing page with Featured, Highest Enrollments, Latest, Explorer, Closed Archive, and FAQ
+- `/projects` — Public project directory
+- `/community` — Developer community channels and showcase feed
+- `/community/members` — Public member directory
+- `/sitemap.xml` — Dynamic XML sitemap
