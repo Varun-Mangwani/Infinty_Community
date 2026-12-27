@@ -1,0 +1,34 @@
+{
+  "name": "Infinity Community",
+  "description": "An open-source community for coders, developers, and students to discover coding projects, collaborate in teams, and ship real software.",
+  "url": "https://infinty-community.vercel.app",
+  "version": "1.0.0",
+  "documentation": "https://infinty-community.vercel.app/llms.txt",
+  "sitemap": "https://infinty-community.vercel.app/sitemap.xml",
+  "resources": [
+    {
+      "name": "Public Projects Directory",
+      "type": "webpage",
+      "url": "https://infinty-community.vercel.app/projects",
+      "description": "Searchable and filterable catalog of active open-source coding projects."
+    },
+    {
+      "name": "Public Projects API",
+      "type": "api",
+      "url": "https://infinty-community.vercel.app/api/projects",
+      "description": "Read-only JSON listing of public open-source projects."
+    },
+    {
+      "name": "Developer Community",
+      "type": "webpage",
+      "url": "https://infinty-community.vercel.app/community",
+      "description": "Public developer discussion channels and project showcases."
+    },
+    {
+      "name": "Member Directory",
+      "type": "webpage",
+      "url": "https://infinty-community.vercel.app/community/members",
+      "description": "Public profiles of developers and builders in Infinity Community."
+    }
+  ]
+}
