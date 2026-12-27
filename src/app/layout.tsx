@@ -119,6 +119,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  verification: {
+    google: "Kmx0x4s6dWvz0PmCmdssBRKiGB7JquRWMjsMD5Yp_K0",
+  },
 };
 
 export default function RootLayout({
