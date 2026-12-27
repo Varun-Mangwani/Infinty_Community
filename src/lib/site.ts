@@ -4,7 +4,7 @@
  */
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://infinitycommunity.dev"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://infinty-community.vercel.app"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "Infinity Community";
