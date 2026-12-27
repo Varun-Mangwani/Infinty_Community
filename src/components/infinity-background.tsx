@@ -1,10 +1,25 @@
 /**
- * Signature line-by-line animated Infinity (∞) blueprint background.
- * Stage 1: Crosshair axes plot outward from the origin.
- * Stage 2: Outer, mid, and primary ∞ loops draw sequentially line by line.
- * Stage 3: A subtle monochrome Linear beam traces endlessly along the drawn loop.
- * Strictly monochrome, pointer-events-none, and respects prefers-reduced-motion.
+ * 3D Y-axis rotating geometric Infinity (∞) background.
+ * Uses CSS 3D perspective + multi-slice Z-depth SVG ribbon planes that
+ * rotate smoothly around the Y axis, creating a crisp monochrome sculptural
+ * infinity loop with zero WebGL overhead.
+ * Pointer-events-none, SSR-safe, and respects prefers-reduced-motion.
  */
+
+const INFINITY_D =
+  "M300,150 C355,64 495,64 495,150 C495,236 355,236 300,150 C245,64 105,64 105,150 C105,236 245,236 300,150 Z";
+
+const SLICE_OFFSETS = [-18, -12, -6, 0, 6, 12, 18];
+
+const PARTICLES = [
+  { left: "18%", top: "28%", size: 2, delay: "0s", duration: "7.2s" },
+  { left: "34%", top: "64%", size: 1.5, delay: "1.4s", duration: "8.4s" },
+  { left: "52%", top: "22%", size: 2, delay: "2.1s", duration: "6.8s" },
+  { left: "66%", top: "38%", size: 2.5, delay: "0.7s", duration: "7.9s" },
+  { left: "78%", top: "58%", size: 1.5, delay: "2.8s", duration: "8.1s" },
+  { left: "84%", top: "30%", size: 2, delay: "1.1s", duration: "7.5s" },
+];
+
 export function InfinityBackground({
   variant = "hero",
 }: {
@@ -17,156 +32,130 @@ export function InfinityBackground({
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
-      {/* Fine architectural grid */}
+      {/* Fine technical coordinate grid */}
       <div
-        className="absolute inset-0 opacity-[0.14]"
+        className="absolute inset-0"
         style={{
+          opacity: isHero ? 0.14 : 0.07,
           backgroundImage:
-            "linear-gradient(to right, #27272a 1px, transparent 1px), linear-gradient(to bottom, #27272a 1px, transparent 1px)",
-          backgroundSize: isHero ? "64px 64px" : "80px 80px",
+            "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+          backgroundSize: isHero ? "72px 72px" : "88px 88px",
           maskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 42%, black 20%, transparent 100%)",
+            "radial-gradient(ellipse 78% 68% at 62% 48%, black 18%, transparent 100%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 80% 70% at 50% 42%, black 20%, transparent 100%)",
+            "radial-gradient(ellipse 78% 68% at 62% 48%, black 18%, transparent 100%)",
         }}
       />
 
-      {/* Repeated ASCII-inspired ∞ field */}
+      {/* Restrained violet-white ambient bloom at the 3D axis */}
+      <div
+        className="animate-intersection-breathe absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full md:left-[68%]"
+        style={{
+          width: isHero ? "480px" : "300px",
+          height: isHero ? "340px" : "220px",
+          background:
+            "radial-gradient(ellipse at center, rgba(196,181,253,0.10) 0%, rgba(255,255,255,0.04) 40%, transparent 72%)",
+        }}
+      />
+
+      {/* Vertical Y-axis rotation guide line (hero) */}
       {isHero && (
-        <div
-          className="animate-ascii-drift absolute inset-0 flex flex-col justify-between font-mono text-[11px] leading-[2.4] tracking-[0.9em] text-white/[0.04] whitespace-nowrap"
-          style={{
-            maskImage:
-              "radial-gradient(ellipse 68% 68% at 62% 48%, black 15%, transparent 90%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 68% 68% at 62% 48%, black 15%, transparent 90%)",
-          }}
-        >
-          {Array.from({ length: 14 }).map((_, row) => (
-            <div key={row} className={row % 2 === 0 ? "-ml-6" : "ml-6"}>
-              {"∞ · ∞ · ─┼─ · ∞ · ∞ · ─┼─ · ∞ · ∞ · ─┼─ · ∞ · ∞ · ─┼─ · ∞"}
-            </div>
+        <div className="pointer-events-none absolute top-[12%] bottom-[12%] left-1/2 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-white/[0.14] to-transparent md:left-[68%]" />
+      )}
+
+      {/* Drifting subtle particles (hero only) */}
+      {isHero && (
+        <div className="absolute inset-0">
+          {PARTICLES.map((p, i) => (
+            <span
+              key={i}
+              className="animate-particle-drift absolute rounded-full bg-white/60"
+              style={{
+                left: p.left,
+                top: p.top,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                animationDelay: p.delay,
+                animationDuration: p.duration,
+              }}
+            />
           ))}
         </div>
       )}
 
-      {/* Large line-by-line rendered vector lemniscate (∞) */}
-      <svg
-        viewBox="0 0 1200 480"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid slice"
+      {/* 3D Y-axis rotating layered Infinity sculpture */}
+      <div
         className={`absolute top-1/2 -translate-y-1/2 ${
           isHero
-            ? "left-1/2 h-[420px] w-[1320px] -translate-x-1/2 opacity-100 md:left-[58%] md:h-[520px] md:w-[1440px]"
-            : "left-1/2 h-[320px] w-[1100px] -translate-x-1/2 opacity-40"
+            ? "left-1/2 h-[300px] w-[540px] -translate-x-1/2 opacity-95 sm:h-[340px] sm:w-[640px] md:left-[68%] lg:h-[390px] lg:w-[740px]"
+            : "left-1/2 h-[240px] w-[480px] -translate-x-1/2 opacity-30"
         }`}
       >
-        {/* Stage 1: Coordinate crosshair axes drawn line-by-line */}
-        <line
-          x1="600"
-          y1="60"
-          x2="600"
-          y2="420"
-          pathLength={1000}
-          stroke="#27272A"
-          strokeWidth="1"
-          className="animate-draw-axis"
-        />
-        <line
-          x1="180"
-          y1="240"
-          x2="1020"
-          y2="240"
-          pathLength={1000}
-          stroke="#27272A"
-          strokeWidth="1"
-          className="animate-draw-axis"
-        />
+        <div className="animate-infinity-3d-y relative h-full w-full">
+          {SLICE_OFFSETS.map((z, idx) => {
+            const isCenter = z === 0;
+            const isOuter = Math.abs(z) === 18;
+            const opacity = isCenter ? 0.92 : isOuter ? 0.16 : 0.28 + (3 - Math.abs(idx - 3)) * 0.08;
+            return (
+              <svg
+                key={z}
+                viewBox="0 0 600 300"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="absolute inset-0 h-full w-full overflow-visible"
+                style={{
+                  transform: `translateZ(${z * (isHero ? 1.35 : 0.9)}px)`,
+                }}
+              >
+                <path
+                  d={INFINITY_D}
+                  stroke={isCenter ? "#FFFFFF" : z > 0 ? "#E4E4E7" : "#A1A1AA"}
+                  strokeOpacity={opacity}
+                  strokeWidth={isCenter ? 2.2 : isOuter ? 0.85 : 1.1}
+                  strokeLinecap="round"
+                />
+                {isCenter && (
+                  <>
+                    {/* Illuminated Y-axis intersection core */}
+                    <circle
+                      cx="300"
+                      cy="150"
+                      r="5.5"
+                      fill="rgba(196,181,253,0.22)"
+                    />
+                    <circle cx="300" cy="150" r="2.2" fill="#FFFFFF" />
+                    {/* Subtle orbital tick marks */}
+                    <line
+                      x1="300"
+                      y1="62"
+                      x2="300"
+                      y2="238"
+                      stroke="rgba(255,255,255,0.14)"
+                      strokeWidth="0.75"
+                      strokeDasharray="3 7"
+                    />
+                  </>
+                )}
+              </svg>
+            );
+          })}
+        </div>
+      </div>
 
-        {/* Stage 2a: Outer structural echo loop draws line-by-line */}
-        <path
-          d="M600,240 C705,80 960,80 960,240 C960,400 705,400 600,240 C495,80 240,80 240,240 C240,400 495,400 600,240 Z"
-          pathLength={1000}
-          stroke="#27272A"
-          strokeWidth="1"
-          strokeLinecap="round"
-          className="animate-draw-outer"
-        />
-
-        {/* Stage 2b: Middle precision loop draws line-by-line */}
-        <path
-          d="M600,240 C690,115 905,115 905,240 C905,365 690,365 600,240 C510,115 295,115 295,240 C295,365 510,365 600,240 Z"
-          pathLength={1000}
-          stroke="#3F3F46"
-          strokeWidth="0.95"
-          strokeLinecap="round"
-          className="animate-draw-mid"
-        />
-
-        {/* Stage 2c: Primary crisp white Infinity path draws line-by-line */}
-        <path
-          d="M600,240 C678,132 868,132 868,240 C868,348 678,348 600,240 C522,132 332,132 332,240 C332,348 522,348 600,240 Z"
-          pathLength={1000}
-          stroke="url(#infinityBaseLine)"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          className="animate-draw-primary"
-        />
-
-        {/* Stage 3: Endless Linear highlight beam tracing after line render completes */}
-        <path
-          d="M600,240 C678,132 868,132 868,240 C868,348 678,348 600,240 C522,132 332,132 332,240 C332,348 522,348 600,240 Z"
-          stroke="url(#infinityStroke)"
-          strokeWidth="1.5"
-          strokeDasharray="190 1010"
-          strokeLinecap="round"
-          className="animate-infinity-trace-delayed"
-        />
-
-        {/* Origin lock node */}
-        <circle
-          cx="600"
-          cy="240"
-          r="3.2"
-          fill="#FFFFFF"
-          className="animate-origin-lock"
-        />
-
-        <defs>
-          <linearGradient
-            id="infinityBaseLine"
-            x1="240"
-            y1="120"
-            x2="960"
-            y2="360"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.16" />
-            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.48" />
-            <stop offset="100%" stopColor="#A1A1AA" stopOpacity="0.16" />
-          </linearGradient>
-          <linearGradient
-            id="infinityStroke"
-            x1="240"
-            y1="120"
-            x2="960"
-            y2="360"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.06" />
-            <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.82" />
-            <stop offset="100%" stopColor="#A1A1AA" stopOpacity="0.08" />
-          </linearGradient>
-        </defs>
-      </svg>
+      {/* Subtle technical coordinate annotations (hero only) */}
+      {isHero && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-5 mx-auto hidden max-w-7xl items-center justify-between px-10 font-mono text-[10px] tracking-[0.18em] text-[#52525B] uppercase lg:flex">
+          <span>AXIS.Y · ROT(360°)</span>
+          <span>0x00 · ∞ · 0xFF</span>
+        </div>
+      )}
 
       {/* Edge vignette so foreground typography stays razor sharp */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(5,5,5,0.65) 0%, rgba(5,5,5,0.12) 45%, rgba(5,5,5,0.92) 100%)",
+            "linear-gradient(180deg, rgba(5,5,5,0.68) 0%, rgba(5,5,5,0.08) 45%, rgba(5,5,5,0.95) 100%)",
         }}
       />
     </div>

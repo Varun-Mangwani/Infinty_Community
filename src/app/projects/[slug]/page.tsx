@@ -103,7 +103,7 @@ export default async function ProjectDetailPage({
   ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="flex min-h-screen flex-col bg-transparent text-white">
       <PublicHeader />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         {project.lifecycleStatus === "done" && canManage && project.id && (

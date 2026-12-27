@@ -15,9 +15,12 @@ export const metadata: Metadata = {
 export default async function ProjectsPage() {
   const projects = await listPublicProjects();
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="flex min-h-screen flex-col bg-transparent text-white">
       <PublicHeader />
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+        <span className="mb-3 block font-mono text-[10px] tracking-[0.22em] text-[#666666] uppercase">
+          Open-source directory
+        </span>
         <ProjectExplorer projects={projects} />
       </main>
       <PublicFooter />

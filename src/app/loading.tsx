@@ -1,5 +1,5 @@
-import { RouteLoader } from "@/components/route-loader";
+import InfinityLoader from "@/components/InfinityLoader/InfinityLoader";
 
-export default function RootLoading() {
-  return <RouteLoader label="Loading Infinity" variant="default" />;
+export default function Loading() {
+  return <InfinityLoader label="Loading Infinity" />;
 }

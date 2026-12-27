@@ -177,7 +177,7 @@ export default async function CommunityChannelPage({
   }));
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="flex min-h-screen flex-col bg-transparent text-white">
       <PublicHeader />
 
       <CommunityHero

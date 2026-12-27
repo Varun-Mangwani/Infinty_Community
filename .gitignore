@@ -39,3 +39,6 @@ prisma/*.db-journal
 
 # local user uploads
 public/uploads/
+
+# local hero settings
+data/

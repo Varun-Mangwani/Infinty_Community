@@ -9,6 +9,7 @@ import {
   Playfair_Display,
   Syne,
 } from "next/font/google";
+import RouteLoader from "@/components/InfinityLoader/RouteLoader";
 import {
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
@@ -130,7 +131,8 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} ${playfair.variable} ${cormorant.variable} ${instrument.variable} ${cinzel.variable} ${syne.variable} ${pinyon.variable}`}
     >
-      <body className="min-h-screen bg-[#050505] font-sans text-white antialiased">
+      <body className="min-h-screen bg-[#050505] font-sans text-white antialiased selection:bg-white selection:text-black">
+        <RouteLoader />
         {children}
       </body>
     </html>

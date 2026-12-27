@@ -52,7 +52,7 @@ export default async function PublicProfilePage({
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="flex min-h-screen flex-col bg-transparent text-white">
       <PublicHeader />
       <main className="mx-auto w-full max-w-5xl flex-1 space-y-8 px-4 py-10 sm:px-6 lg:px-8">
         <header className="rounded-sm border border-[#27272A] bg-[#0A0A0A] p-6">

@@ -26,7 +26,7 @@ export default async function CommunityMembersPage() {
   });
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#050505] text-white">
+    <div className="flex min-h-screen flex-col bg-transparent text-white">
       <PublicHeader />
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-10 sm:px-6 lg:px-8">
         <div className="space-y-2 border-b border-[#27272A] pb-5">

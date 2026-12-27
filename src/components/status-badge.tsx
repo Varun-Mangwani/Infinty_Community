@@ -11,7 +11,7 @@ import { formatDifficultyLabel, formatStatusLabel } from "@/lib/projects";
 export function StatusBadge({ status }: { status: ProjectStatus }) {
   if (status === "recruiting") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#3F3F46] bg-[#111111] px-2 py-0.5 text-[11px] font-medium tracking-wide text-white">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-white">
         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-white" />
         {formatStatusLabel(status)}
       </span>
@@ -20,7 +20,7 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
 
   if (status === "limited") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#27272A] bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-medium tracking-wide text-[#D4D4D8]">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.02] px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-[#D4D4D8]">
         <span
           aria-hidden="true"
           className="h-1.5 w-1.5 rounded-full border border-[#D4D4D8]"
@@ -31,8 +31,8 @@ export function StatusBadge({ status }: { status: ProjectStatus }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#27272A] bg-[#0A0A0A] px-2 py-0.5 text-[11px] font-medium tracking-wide text-[#71717A]">
-      <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#71717A]" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-transparent px-2.5 py-0.5 text-[10px] font-medium tracking-wide text-[#666666]">
+      <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#666666]" />
       {formatStatusLabel(status)}
     </span>
   );
@@ -44,7 +44,7 @@ export function DifficultyBadge({
   difficulty: ProjectDifficulty;
 }) {
   return (
-    <span className="inline-flex items-center rounded-sm border border-[#27272A] bg-[#0A0A0A] px-2 py-0.5 font-mono text-[11px] text-[#A1A1AA]">
+    <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.02] px-2.5 py-0.5 font-mono text-[10px] text-[#A1A1AA]">
       {formatDifficultyLabel(difficulty)}
     </span>
   );
